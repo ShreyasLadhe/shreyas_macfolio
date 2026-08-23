@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { Terminal } from "#windows";
+import {Finder, Image, Resume, Safari, Terminal, Text} from "#windows";
 import { Draggable } from "gsap/Draggable";
 import {Dock, Navbar, Welcome} from "#components"
 
@@ -13,6 +13,11 @@ const App = () => {
             <Dock />
 
             <Terminal />
+            <Safari />
+            <Resume />
+            <Finder />
+            <Text />
+            <Image />
         </main>
     )
 }

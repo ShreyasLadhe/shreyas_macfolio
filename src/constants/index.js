@@ -81,7 +81,7 @@ const blogPosts = [
         title:
             "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
         image: "/images/blog1.png",
-        link: "https://jsmastery.com/blog/typescript-explained-what-it-is-why-it-matters-and-how-to-master-it",
+        link: "https://blog.searce.com/building-a-reasoning-surveillance-system-part-1-050925f4ea84",
     },
     {
         id: 2,

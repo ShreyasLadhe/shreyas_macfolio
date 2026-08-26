@@ -163,7 +163,7 @@ body {
     }
 
     #terminal {
-        @apply w-xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+        @apply w-2xl absolute top-32 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
         h2 {
             @apply font-bold text-sm text-center w-full;
@@ -185,7 +185,7 @@ body {
                     }
 
                     h3 {
-                        @apply font-semibold text-[#00A154] w-32 ms-5;
+                        @apply font-semibold text-[#00A154] w-40 ms-5;
                     }
 
                     ul {

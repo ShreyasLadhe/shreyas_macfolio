@@ -1,4 +1,4 @@
-import { Check, Flag } from "lucide-react"
+import {Bookmark, CircleCheckBig, Check, Flag} from "lucide-react"
 import {WindowControls} from "#components";
 import { techStack } from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
@@ -13,7 +13,7 @@ const Terminal = () => {
         <div className="techstack">
             <p><span className="font-bold">@shreyas % </span>show tech stack</p>
             <div className="label">
-                <p className="w-32">Category</p>
+                <p className="w-48">Category</p>
                 <p>Technologies</p>
             </div>
             <ul className="content">
@@ -31,6 +31,9 @@ const Terminal = () => {
             </ul>
             <div className="footnote">
                 <p><Check size={20} />5 of 5 stacks loaded successfully (100%)</p>
+                <p className="text-black"><Bookmark size={20}/>Legend</p>
+                <p className="text-black ml-10"><CircleCheckBig size={20}/>GEP - Gemini Enterprise Platform</p>
+                <p className="text-black ml-10"><CircleCheckBig size={20}/>GEAP - Gemini Enterprise Agent Platform</p>
                 <p className="text-black"><Flag size={15} fill="black" />Render time: 6ms</p>
             </div>
         </div>

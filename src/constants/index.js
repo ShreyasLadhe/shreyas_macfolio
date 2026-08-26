@@ -101,29 +101,25 @@ const blogPosts = [
 
 const techStack = [
     {
-        category: "Frontend",
-        items: ["React.js", "Next.js", "TypeScript"],
+        category: "Cloud",
+        items: ["Azure(⭐)", "AWS(⭐⭐)", "GCP(⭐⭐⭐)"],
     },
     {
-        category: "Mobile",
-        items: ["React Native", "Expo"],
+        category: "Deployment",
+        items: ["Docker","GitHub", "Kubernetes", "Terraform"],
     },
     {
-        category: "Styling",
-        items: ["Tailwind CSS", "Sass", "CSS"],
+        category: "Agentic AI",
+        items: ["GEP", "GEAP",  "Google ADK"],
     },
     {
-        category: "Backend",
-        items: ["Node.js", "Express", "NestJS", "Hono"],
+        category: "AI Tools",
+        items: ["Antigravity CLI", "Claude Code", "Harness"]
     },
     {
-        category: "Database",
-        items: ["MongoDB", "PostgreSQL"],
-    },
-    {
-        category: "Dev Tools",
-        items: ["Git", "GitHub", "Docker"],
-    },
+        category: "Agentic Workflows",
+        items: ["Dynamic", "Graph", "Multi Agent"]
+    }
 ];
 
 const socials = [

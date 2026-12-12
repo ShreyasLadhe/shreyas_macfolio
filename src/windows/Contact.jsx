@@ -10,7 +10,7 @@ const Contact = () => {
                 <h2>Contact Me</h2>
             </div>
             <div className="p-5 space-y-5">
-                <img src="/images/adrian.jpg" alt="adrian" className="w-20 rounded-full" />
+                <img src="/images/shreyas.jpeg" alt="shreyas" className="w-20 rounded-full" />
                 <h3>Let's Connect</h3>
                 <p>Got an idea? A bug to squash? Or just wanna talk about tech? I'm in!!!</p>
                 <p>contact@jsmastery.pro</p>

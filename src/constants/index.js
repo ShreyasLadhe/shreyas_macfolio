@@ -77,27 +77,52 @@ const dockApps = [
 const blogPosts = [
     {
         id: 1,
-        date: "Sep 2, 2025",
+        date: "Sep 24, 2026",
         title:
-            "TypeScript Explained: What It Is, Why It Matters, and How to Master It",
+            "AI Coding Costs: Why Usage Needs Cost Intelligence",
         image: "/images/blog1.png",
-        link: "https://blog.searce.com/building-a-reasoning-surveillance-system-part-1-050925f4ea84",
-    },
-    {
-        id: 2,
-        date: "Aug 28, 2025",
-        title: "The Ultimate Guide to Mastering Three.js for 3D Development",
-        image: "/images/blog2.png",
-        link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-three-js-for-3d-development",
-    },
-    {
-        id: 3,
-        date: "Aug 15, 2025",
-        title: "The Ultimate Guide to Mastering GSAP Animations",
-        image: "/images/blog3.png",
-        link: "https://jsmastery.com/blog/the-ultimate-guide-to-mastering-gsap-animations",
+        link: "https://shreyasshack.hashnode.dev/ai-coding-costs-usage-cost-intelligence",
     },
 ];
+
+const publications = {
+    publisher: "Searce on Medium",
+    series: "Beyond the GPU Default",
+    posts: [
+        {
+            part: 1,
+            title: "Running LLMs on Google TPUs",
+            date: "Oct 21, 2026",
+            readTime: "5 min",
+            image: "https://miro.medium.com/v2/resize:fill:1200:632/g:fp:0.5:0.71/1*jhrZUDQFvqN6wbNe1jhjmA.png",
+            link: "https://medium.com/searce/part-1-beyond-the-gpu-default-running-llms-on-google-tpus-8e5716c63066",
+        },
+        {
+            part: 2,
+            title: "Choosing the Right TPU Simplified",
+            date: "Nov 4, 2026",
+            readTime: "5 min",
+            image: "https://miro.medium.com/v2/resize:fill:1200:632/g:fp:0.5:1/1*7sSZpMZ8pka2w6KKFxlSCA.png",
+            link: "https://medium.com/searce/part-2-beyond-the-gpu-default-choosing-the-right-tpu-simplified-a23d2c85702c",
+        },
+        {
+            part: 3,
+            title: "Find your right chip with ChipScout",
+            date: "Nov 20, 2026",
+            readTime: "6 min",
+            image: "https://miro.medium.com/v2/resize:fit:1200/1*9EfF-UIwaNjiJgBVuT6TzQ.png",
+            link: "https://medium.com/searce/part-3-beyond-the-gpu-default-find-your-right-chip-with-chipscout-09d98b769dc6",
+        },
+        {
+            part: 4,
+            title: "Which Open Models Run on TPUs",
+            date: "Dec 7, 2026",
+            readTime: "6 min",
+            image: "https://miro.medium.com/v2/resize:fit:1200/1*L1ak5Mau7Bq6Dcvz5TCgtg.png",
+            link: "https://medium.com/searce/part-4-beyond-the-gpu-default-which-open-models-run-on-tpus-bea68321a068",
+        },
+    ],
+};
 
 const techStack = [
     {
@@ -122,34 +147,56 @@ const techStack = [
     }
 ];
 
+// Terminal "architect" tab
+const architect = {
+    useCase: "your business problem",
+    stages: [
+        {
+            stage: "Discover",
+            items: ["Goal", "Users", "Constraints", "Success metric"],
+        },
+        {
+            stage: "Design",
+            items: ["Agent pattern", "Tools", "Data", "Human approval"],
+        },
+        {
+            stage: "Build",
+            items: ["Google ADK", "Gemini Enterprise"],
+        },
+        {
+            stage: "Harden",
+            items: ["Evals", "Guardrails", "IAM", "Tracing", "Cost caps"],
+        },
+        {
+            stage: "Ship",
+            items: ["Terraform", "CI/CD", "Rollback"],
+        },
+    ],
+    output: "single, graph or multi-agent design that fits it",
+    role: "AI Cloud Engineer (Forward Deployed Engineer) @ Searce",
+};
+
 const socials = [
     {
         id: 1,
         text: "Github",
         icon: "/icons/github.svg",
         bg: "#f4656b",
-        link: "https://github.com/JavaScript-Mastery-Pro",
+        link: "https://github.com/ShreyasLadhe",
     },
     {
         id: 2,
         text: "Platform",
         icon: "/icons/atom.svg",
         bg: "#4bcb63",
-        link: "https://jsmastery.com/",
+        link: "https://hashnode.com/@shreyasl",
     },
     {
         id: 3,
-        text: "Twitter/X",
-        icon: "/icons/twitter.svg",
-        bg: "#ff866b",
-        link: "https://x.com/jsmasterypro",
-    },
-    {
-        id: 4,
         text: "LinkedIn",
         icon: "/icons/linkedin.svg",
         bg: "#05b6f6",
-        link: "https://www.linkedin.com/company/javascriptmastery/posts/?feedView=all",
+        link: "https://www.linkedin.com/in/shreyasladhe",
     },
 ];
 
@@ -205,7 +252,9 @@ export {
     navIcons,
     dockApps,
     blogPosts,
+    publications,
     techStack,
+    architect,
     socials,
     photosLinks,
     gallery,

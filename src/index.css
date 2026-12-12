@@ -118,6 +118,18 @@ body {
         @apply flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
     }
 
+    .tabs {
+        @apply flex bg-gray-100 border-b border-gray-200 text-xs select-none;
+
+        button {
+            @apply flex-1 py-1.5 text-gray-500 cursor-pointer border-r border-gray-200 last:border-r-0 hover:bg-gray-200;
+
+            &[aria-selected="true"] {
+                @apply bg-white text-black font-semibold;
+            }
+        }
+    }
+
     #safari {
         @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
@@ -130,10 +142,40 @@ body {
         }
 
         .blog {
-            @apply bg-white p-10 max-w-3xl mx-auto;
+            @apply bg-white px-8 py-5 max-w-3xl mx-auto;
 
             h2 {
-                @apply text-xl font-bold text-pink-600 mb-10;
+                @apply text-xl font-bold text-pink-600 mb-4;
+            }
+
+            .series {
+                .series-meta {
+                    @apply text-xs text-gray-500;
+                }
+
+                h3 {
+                    @apply font-semibold text-base text-gray-800 mb-4;
+                }
+
+                ol {
+                    @apply grid grid-cols-2 gap-3;
+
+                    a {
+                        @apply flex items-center gap-3 h-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-blue-300 transition-colors;
+                    }
+
+                    img {
+                        @apply w-32 flex-none aspect-[1200/632] rounded-md object-cover bg-gray-100;
+                    }
+
+                    p {
+                        @apply text-xs text-gray-500 mb-1;
+                    }
+
+                    h4 {
+                        @apply text-sm font-medium text-gray-800;
+                    }
+                }
             }
 
             .blog-post {
@@ -167,6 +209,10 @@ body {
 
         h2 {
             @apply font-bold text-sm text-center w-full;
+        }
+
+        .tabs {
+            @apply font-roboto;
         }
 
         .techstack {

@@ -179,14 +179,14 @@ const architect = {
 const socials = [
     {
         id: 1,
-        text: "Github",
+        text: "GitHub",
         icon: "/icons/github.svg",
         bg: "#f4656b",
         link: "https://github.com/ShreyasLadhe",
     },
     {
         id: 2,
-        text: "Platform",
+        text: "Blog",
         icon: "/icons/atom.svg",
         bg: "#4bcb63",
         link: "https://hashnode.com/@shreyasl",
@@ -228,22 +228,27 @@ const photosLinks = [
     },
 ];
 
+// Order matters: the collage in index.css places these big, tall, wide, small
 const gallery = [
     {
         id: 1,
-        img: "/images/gal1.png",
+        img: "/images/shreyas1.jpeg",
+        alt: "Shreyas, black and white studio portrait",
     },
     {
         id: 2,
-        img: "/images/gal2.png",
+        img: "/images/shreyas2.jpeg",
+        alt: "Shreyas in a navy blazer, arms crossed",
     },
     {
         id: 3,
-        img: "/images/gal3.png",
+        img: "/images/chipscout.png",
+        alt: "ChipScout availability map",
     },
     {
         id: 4,
-        img: "/images/gal4.png",
+        img: "/images/shreyas3.jpeg",
+        alt: "Shreyas smiling",
     },
 ];
 
@@ -402,26 +407,7 @@ const TRASH_LOCATION = {
     name: "Trash",
     icon: "/icons/trash.svg",
     kind: "folder",
-    children: [
-        {
-            id: 1,
-            name: "trash1.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-10 left-10",
-            imageUrl: "/images/trash-1.png",
-        },
-        {
-            id: 2,
-            name: "trash2.png",
-            icon: "/images/image.png",
-            kind: "file",
-            fileType: "img",
-            position: "top-40 left-80",
-            imageUrl: "/images/trash-2.png",
-        },
-    ],
+    children: [],
 };
 
 export const locations = {

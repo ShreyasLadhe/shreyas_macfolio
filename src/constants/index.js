@@ -108,6 +108,35 @@ const techStack = [
     }
 ];
 
+// Terminal "architect" tab
+const architect = {
+    useCase: "your business problem",
+    stages: [
+        {
+            stage: "Discover",
+            items: ["Goal", "Users", "Constraints", "Success metric"],
+        },
+        {
+            stage: "Design",
+            items: ["Agent pattern", "Tools", "Data", "Human approval"],
+        },
+        {
+            stage: "Build",
+            items: ["Google ADK", "Gemini Enterprise"],
+        },
+        {
+            stage: "Harden",
+            items: ["Evals", "Guardrails", "IAM", "Tracing", "Cost caps"],
+        },
+        {
+            stage: "Ship",
+            items: ["Terraform", "CI/CD", "Rollback"],
+        },
+    ],
+    output: "single, graph or multi-agent design that fits it",
+    role: "AI Cloud Engineer (Forward Deployed Engineer) @ Searce",
+};
+
 const socials = [
     {
         id: 1,
@@ -185,6 +214,7 @@ export {
     dockApps,
     blogPosts,
     techStack,
+    architect,
     socials,
     photosLinks,
     gallery,

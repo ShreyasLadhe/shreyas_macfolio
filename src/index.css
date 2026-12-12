@@ -169,6 +169,18 @@ body {
             @apply font-bold text-sm text-center w-full;
         }
 
+        .tabs {
+            @apply flex bg-gray-100 border-b border-gray-200 font-roboto text-xs select-none;
+
+            button {
+                @apply flex-1 py-1.5 text-gray-500 cursor-pointer border-r border-gray-200 last:border-r-0 hover:bg-gray-200;
+
+                &[aria-selected="true"] {
+                    @apply bg-white text-black font-semibold;
+                }
+            }
+        }
+
         .techstack {
             @apply text-sm font-roboto p-5;
 

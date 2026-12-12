@@ -85,6 +85,45 @@ const blogPosts = [
     },
 ];
 
+const publications = {
+    publisher: "Searce on Medium",
+    series: "Beyond the GPU Default",
+    posts: [
+        {
+            part: 1,
+            title: "Running LLMs on Google TPUs",
+            date: "Oct 21, 2026",
+            readTime: "5 min",
+            image: "https://miro.medium.com/v2/resize:fill:1200:632/g:fp:0.5:0.71/1*jhrZUDQFvqN6wbNe1jhjmA.png",
+            link: "https://medium.com/searce/part-1-beyond-the-gpu-default-running-llms-on-google-tpus-8e5716c63066",
+        },
+        {
+            part: 2,
+            title: "Choosing the Right TPU Simplified",
+            date: "Nov 4, 2026",
+            readTime: "5 min",
+            image: "https://miro.medium.com/v2/resize:fill:1200:632/g:fp:0.5:1/1*7sSZpMZ8pka2w6KKFxlSCA.png",
+            link: "https://medium.com/searce/part-2-beyond-the-gpu-default-choosing-the-right-tpu-simplified-a23d2c85702c",
+        },
+        {
+            part: 3,
+            title: "Find your right chip with ChipScout",
+            date: "Nov 20, 2026",
+            readTime: "6 min",
+            image: "https://miro.medium.com/v2/resize:fit:1200/1*9EfF-UIwaNjiJgBVuT6TzQ.png",
+            link: "https://medium.com/searce/part-3-beyond-the-gpu-default-find-your-right-chip-with-chipscout-09d98b769dc6",
+        },
+        {
+            part: 4,
+            title: "Which Open Models Run on TPUs",
+            date: "Dec 7, 2026",
+            readTime: "6 min",
+            image: "https://miro.medium.com/v2/resize:fit:1200/1*L1ak5Mau7Bq6Dcvz5TCgtg.png",
+            link: "https://medium.com/searce/part-4-beyond-the-gpu-default-which-open-models-run-on-tpus-bea68321a068",
+        },
+    ],
+};
+
 const techStack = [
     {
         category: "Cloud",
@@ -213,6 +252,7 @@ export {
     navIcons,
     dockApps,
     blogPosts,
+    publications,
     techStack,
     architect,
     socials,

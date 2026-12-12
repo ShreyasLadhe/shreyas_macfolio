@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import {Contact, Finder, Gallery, Image, Resume, Safari, Terminal, Text} from "#windows";
+import {Certifications, Contact, Finder, Gallery, Image, Resume, Safari, Terminal, Text} from "#windows";
 import { Draggable } from "gsap/Draggable";
 import {Dock, Home, Navbar, Welcome} from "#components"
 
@@ -15,6 +15,7 @@ const App = () => {
             <Terminal />
             <Safari />
             <Resume />
+            <Certifications />
             <Finder />
             <Gallery />
             <Text />

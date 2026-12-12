@@ -1,3 +1,4 @@
+import Certifications from "#windows/Certifications.jsx"
 import Contact from "#windows/Contact.jsx"
 import Safari from "#windows/Safari.jsx"
 import Finder from "#windows/Finder.jsx"
@@ -7,4 +8,4 @@ import Resume from "#windows/Resume.jsx"
 import Terminal from "#windows/Terminal.jsx"
 import Text from "#windows/Text.jsx"
 
-export { Contact, Finder, Gallery, Image, Resume, Safari, Terminal, Text }
+export { Certifications, Contact, Finder, Gallery, Image, Resume, Safari, Terminal, Text }

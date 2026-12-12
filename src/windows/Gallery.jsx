@@ -25,9 +25,9 @@ const Gallery = () => {
 
                 <div className="gallery">
                     <ul>
-                        {gallery.map(({ id, img }) => (
+                        {gallery.map(({ id, img, alt }) => (
                             <li key={id}>
-                                <img src={img} alt={`gallery-${id}`} />
+                                <img src={img} alt={alt} />
                             </li>
                         ))}
                     </ul>

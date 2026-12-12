@@ -14,6 +14,11 @@ const navLinks = [
         name: "Resume",
         type: "resume",
     },
+    {
+        id: 5,
+        name: "Certifications",
+        type: "certifications",
+    },
 ];
 
 const navIcons = [
@@ -176,6 +181,83 @@ const architect = {
     role: "AI Cloud Engineer (Forward Deployed Engineer) @ Searce",
 };
 
+const credlyBadge = (id) => `https://www.credly.com/badges/${id}`;
+const credlyImage = (id, file = "image.png") =>
+    `https://images.credly.com/size/340x340/images/${id}/${file}`;
+
+// Grouped by provider; the Certifications window builds its sidebar from this
+const certifications = [
+    {
+        id: "gcp",
+        provider: "Google Cloud",
+        dot: "#4285f4",
+        items: [
+            {
+                name: "Professional Cloud Architect",
+                level: "Professional",
+                issued: "Oct 2026",
+                expires: "Oct 2028",
+                image: credlyImage("71c579e0-51fd-4247-b493-d2fa8167157a"),
+                link: credlyBadge("7da6de8f-f3ae-4d76-8e65-6b1796ae023d"),
+            },
+            {
+                name: "Generative AI Leader",
+                level: "Foundational",
+                issued: "May 2026",
+                expires: "May 2029",
+                image: credlyImage("ec23e41a-0f32-4a98-9c00-28925621b281", "blob"),
+                link: credlyBadge("82960594-a1ec-400e-a68c-a927a60b1db7"),
+            },
+        ],
+    },
+    {
+        id: "aws",
+        provider: "AWS",
+        dot: "#ff9900",
+        items: [
+            {
+                name: "Solutions Architect – Associate",
+                level: "Associate",
+                issued: "Aug 2025",
+                expires: "Aug 2028",
+                image: credlyImage("0e284c3f-5164-4b21-8660-0d84737941bc"),
+                link: credlyBadge("cbf1e721-9875-4411-84db-66365b6e2122"),
+            },
+            {
+                name: "AI Practitioner",
+                level: "Foundational",
+                issued: "Jun 2025",
+                expires: "Jun 2028",
+                image: credlyImage("4d4693bb-530e-4bca-9327-de07f3aa2348"),
+                link: credlyBadge("a73da11b-9abe-4261-b580-2e15b30b8e96"),
+            },
+            {
+                name: "Cloud Practitioner",
+                level: "Foundational",
+                issued: "Aug 2024",
+                expires: "Aug 2028",
+                image: credlyImage("00634f82-b07f-4bbd-a6bb-53de397fc3a6"),
+                link: credlyBadge("06e076c0-f4e8-4046-b079-02479f36fa06"),
+            },
+        ],
+    },
+    {
+        id: "anthropic",
+        provider: "Anthropic",
+        dot: "#d97757",
+        items: [
+            {
+                name: "Claude Certified Associate – Foundations",
+                level: "Foundational",
+                issued: "Dec 2026",
+                expires: "Dec 2027",
+                image: credlyImage("a6387cbd-5ac1-4894-833a-da2cbc28587e", "blob"),
+                link: credlyBadge("f4a35555-1869-4870-af18-bbf7590682f4"),
+            },
+        ],
+    },
+];
+
 const socials = [
     {
         id: 1,
@@ -260,6 +342,7 @@ export {
     publications,
     techStack,
     architect,
+    certifications,
     socials,
     photosLinks,
     gallery,
@@ -423,6 +506,7 @@ const WINDOW_CONFIG = {
     finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+    certifications: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     safari: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     photos: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },

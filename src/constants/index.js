@@ -81,12 +81,67 @@ const dockApps = [
 
 const blogPosts = [
     {
-        id: 1,
-        date: "Sep 24, 2026",
-        title:
-            "AI Coding Costs: Why Usage Needs Cost Intelligence",
-        image: "/images/blog1.png",
-        link: "https://shreyasshack.hashnode.dev/ai-coding-costs-usage-cost-intelligence",
+        id: "architecture-lab",
+        title: "Architecture Lab",
+        url: "architectdiaries.hashnode.dev/series/architecture-lab",
+        seriesLink: "https://architectdiaries.hashnode.dev/series/architecture-lab",
+        accent: "#8b88ff",
+        image: "/images/architecture-lab.jpg",
+        description:
+            "Explore the engineering behind production-grade cloud and AI systems. Detailed architecture breakdowns, greenfield deployments, reference architectures, design decisions, infrastructure patterns and enterprise AI implementations.",
+        posts: [
+            {
+                id: 1,
+                title: "Greenfield AI-Native Architecture on AWS: Designing Multi-Tenant Agent Platforms Without Vendor Lock-In",
+                brief: "Build a multi-tenant, framework-agnostic agentic AI platform on AWS using Bedrock, SageMaker AI, IAM session tags, and decoupled control planes.",
+                date: "Dec 20, 2026",
+                readTime: "7 min",
+                image: "https://cdn.hashnode.com/uploads/covers/6b262ec9eef7b602a7d95a93/8de45321-4aa7-4fd2-b72b-c67bc76063c5.png",
+                link: "https://architectdiaries.hashnode.dev/greenfield-ai-native-architecture-on-aws-designing-multi-tenant-agent-platforms-without-vendor-lock-in",
+            },
+        ],
+    },
+    {
+        id: "tech-radar",
+        title: "Tech Radar",
+        url: "architectdiaries.hashnode.dev/series/tech-radar",
+        seriesLink: "https://architectdiaries.hashnode.dev/series/tech-radar",
+        accent: "#38bdf8",
+        image: "/images/tech-radar.jpg",
+        description:
+            "Discover the latest developments in Cloud Computing and AI. From product launches, model releases and emerging tools to beginner-friendly introductions, Tech Radar keeps you informed about what's new and what matters in modern technology.",
+        posts: [
+            {
+                id: 1,
+                title: "10 Battle-Tested Prompts Google Cloud Engineers Actually Use to Ship Faster",
+                brief: "Discover the 10 reusable prompts Google Cloud engineering leaders rely on for PRDs, code reviews, DAG testing, and security audits.",
+                date: "Dec 22, 2026",
+                readTime: "7 min",
+                image: "https://cdn.hashnode.com/uploads/covers/6b262ec9eef7b602a7d95a93/6ebc0d61-2207-47ef-ac77-7063aa4d789e.png",
+                link: "https://architectdiaries.hashnode.dev/10-battle-tested-prompts-google-cloud-engineers-actually-use-to-ship-faster",
+            },
+        ],
+    },
+    {
+        id: "tech-decoded",
+        title: "Tech Decoded",
+        url: "architectdiaries.hashnode.dev/series/tech-decoded",
+        seriesLink: "https://architectdiaries.hashnode.dev/series/tech-decoded",
+        accent: "#2dd4bf",
+        image: "/images/tech-decoded.jpg",
+        description:
+            "Go beyond the headlines and understand how technology works. Explore clear, practical explanations of Cloud Computing, Agentic AI, LLMs, distributed systems, infrastructure and modern engineering concepts.",
+        posts: [
+            {
+                id: 1,
+                title: "Shipping AI-Generated Code Safely: Decoding Harness Guardrails, AI Evals & Human-in-the-Loop Pipelines",
+                brief: "Learn how modern engineering teams use CI/CD harness guardrails, automated AI evals, and human-in-the-loop gates to ship AI-generated code safely.",
+                date: "Dec 23, 2026",
+                readTime: "7 min",
+                image: "https://cdn.hashnode.com/uploads/covers/6b262ec9eef7b602a7d95a93/f0fc5ec3-5290-480b-8804-5653e0818148.png",
+                link: "https://architectdiaries.hashnode.dev/shipping-ai-generated-code-safely-decoding-harness-guardrails-ai-evals-human-in-the-loop-pipelines",
+            },
+        ],
     },
 ];
 
@@ -271,7 +326,7 @@ const socials = [
         text: "Blog",
         icon: "/icons/atom.svg",
         bg: "#4bcb63",
-        link: "https://hashnode.com/@shreyasl",
+        link: "https://hashnode.com/@architectdiaries",
     },
     {
         id: 3,

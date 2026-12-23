@@ -1,12 +1,12 @@
-import {useState} from "react";
+import { useState } from "react";
 import { WindowControls } from "#components";
-import {blogPosts, publications} from "#constants/index.js";
+import { blogPosts, publications } from "#constants/index.js";
 import WindowWrapper from "#hoc/WindowWrapper.jsx";
-import {ChevronLeft, ChevronRight, Copy, MoveRight, PanelLeft, Plus, Search, Share, ShieldHalf} from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Copy, PanelLeft, Plus, Search, Share, ShieldHalf } from "lucide-react";
 
 const TABS = [
     { id: "searce", title: "Searce Publications", url: "medium.com/searce" },
-    { id: "personal", title: "Personal Blog", url: "shreyasshack.hashnode.dev" },
+    { id: "personal", title: "Personal Blog", url: "architectdiaries.hashnode.dev" },
 ];
 
 const Publications = () => (
@@ -29,24 +29,143 @@ const Publications = () => (
     </div>
 )
 
-const PersonalBlog = () => (
-    <div className="space-y-8">
-        {blogPosts.map(({ id, image, title, date, link }) => (
-            <div key={id} className="blog-post">
-                <div className="col-span-2"><img src={image} alt={title} /></div>
-                <div className="content">
-                    <p>{date}</p>
-                    <h3>{title}</h3>
-                    <a href={link} target="_blank" rel="noopener noreferrer">Checkout the full post <MoveRight className="icon-hover" /></a>
+const PersonalBlog = ({ activeSubtab, onSelectSubtab }) => {
+    const activeSeries = blogPosts.find(({ id }) => id === activeSubtab) ?? blogPosts[0];
+    const isSinglePost = activeSeries.posts.length === 1;
+
+    return (
+        <div className="architect-diaries">
+            <div className="subtabs-deck" role="tablist" aria-label="Architect Diaries series">
+                {blogPosts.map(({ id, title, image, accent, posts }) => {
+                    const isSelected = id === activeSeries.id;
+                    const countLabel = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
+
+                    return (
+                        <button
+                            key={id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => onSelectSubtab(id)}
+                            className="subtab-card group"
+                            style={{
+                                "--series-accent": accent,
+                                borderColor: isSelected ? accent : undefined,
+                                boxShadow: isSelected ? `0 8px 24px -10px ${accent}90` : undefined,
+                            }}
+                        >
+                            <img src={image} alt="" className="subtab-bg" />
+                            <div className="subtab-scrim" />
+                            <div className="subtab-content">
+                                <span className="subtab-title">
+                                    <span
+                                        className="subtab-dot"
+                                        style={{
+                                            backgroundColor: accent,
+                                            boxShadow: isSelected ? `0 0 10px ${accent}` : undefined,
+                                        }}
+                                    />
+                                    {title}
+                                </span>
+                                <span className="subtab-count">{countLabel}</span>
+                            </div>
+                            <span
+                                className="subtab-indicator"
+                                style={{ backgroundColor: accent }}
+                                aria-hidden="true"
+                            />
+                        </button>
+                    );
+                })}
+            </div>
+
+            <div
+                key={activeSeries.id}
+                role="tabpanel"
+                className="series-showcase"
+                style={{ "--series-accent": activeSeries.accent }}
+            >
+                <div className="series-hero">
+                    <div className="series-hero-media">
+                        <img src={activeSeries.image} alt={`${activeSeries.title} — Architect Diaries`} />
+                    </div>
+                    <div className="series-hero-body">
+                        <div className="series-hero-top">
+                            <span className="series-badge">
+                                <span
+                                    className="size-1.5 rounded-full"
+                                    style={{ backgroundColor: activeSeries.accent }}
+                                />
+                                Architect Diaries
+                            </span>
+                            <span className="series-pill">
+                                {activeSeries.posts.length} {activeSeries.posts.length === 1 ? "post" : "posts"}
+                            </span>
+                        </div>
+                        <p className="series-description">{activeSeries.description}</p>
+                        <a
+                            href={activeSeries.seriesLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="series-cta"
+                            style={{ color: activeSeries.accent }}
+                        >
+                            <span>Explore {activeSeries.title} on Hashnode</span>
+                            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </a>
+                    </div>
+                </div>
+
+                <div className="series-articles">
+                    <div className="series-articles-header">
+                        <h3>{activeSeries.title} Articles</h3>
+                        <span>{activeSeries.posts.length} published</span>
+                    </div>
+                    <ol className={isSinglePost ? "single" : ""}>
+                        {activeSeries.posts.map(({ id, title, brief, date, readTime, image, link }) => (
+                            <li key={id}>
+                                <a href={link} target="_blank" rel="noopener noreferrer" className="group">
+                                    <img src={image} alt={title} loading="lazy" />
+                                    <div className="article-info">
+                                        <p className="article-meta">
+                                            <span
+                                                className="size-1.5 rounded-full inline-block"
+                                                style={{ backgroundColor: activeSeries.accent }}
+                                            />
+                                            <span>{date}{readTime ? ` · ${readTime}` : ""}</span>
+                                        </p>
+                                        <h4>{title}</h4>
+                                        {isSinglePost && brief && (
+                                            <p className="article-brief">{brief}</p>
+                                        )}
+                                    </div>
+                                    <ArrowUpRight className="article-arrow" />
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
-        ))}
-    </div>
-)
+        </div>
+    );
+};
 
 const Safari = () => {
     const [activeTab, setActiveTab] = useState(TABS[0].id);
-    const { url } = TABS.find(({ id }) => id === activeTab);
+    const [activeSubtab, setActiveSubtab] = useState(blogPosts[0].id);
+
+    const activeSubtabObj = blogPosts.find(({ id }) => id === activeSubtab) ?? blogPosts[0];
+    const url =
+        activeTab === "personal"
+            ? activeSubtabObj.url
+            : TABS.find(({ id }) => id === activeTab).url;
+
+    const cycleSubtab = (direction) => {
+        if (activeTab !== "personal") return;
+        const currentIndex = blogPosts.findIndex(({ id }) => id === activeSubtab);
+        const nextIndex = (currentIndex + direction + blogPosts.length) % blogPosts.length;
+        setActiveSubtab(blogPosts[nextIndex].id);
+    };
 
     return (
         <>
@@ -54,8 +173,14 @@ const Safari = () => {
                 <WindowControls target="safari" />
                 <PanelLeft className="ml-10 icon" />
                 <div className="flex items-center gap-1 ml-5">
-                    <ChevronLeft className="icon" />
-                    <ChevronRight className="icon" />
+                    <ChevronLeft
+                        className={`icon ${activeTab === "personal" ? "cursor-pointer" : ""}`}
+                        onClick={() => cycleSubtab(-1)}
+                    />
+                    <ChevronRight
+                        className={`icon ${activeTab === "personal" ? "cursor-pointer" : ""}`}
+                        onClick={() => cycleSubtab(1)}
+                    />
                 </div>
                 <div className="flex-1 flex-center gap-3">
                     <ShieldHalf className="icon" />
@@ -79,7 +204,11 @@ const Safari = () => {
             </div>
             <div className="blog">
                 <h2>Agentic Field Notes</h2>
-                {activeTab === "searce" ? <Publications /> : <PersonalBlog />}
+                {activeTab === "searce" ? (
+                    <Publications />
+                ) : (
+                    <PersonalBlog activeSubtab={activeSubtab} onSelectSubtab={setActiveSubtab} />
+                )}
             </div>
         </>
     )

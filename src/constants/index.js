@@ -5,6 +5,11 @@ const navLinks = [
         type: "finder",
     },
     {
+        id: 2,
+        name: "Experience",
+        type: "experience",
+    },
+    {
         id: 3,
         name: "Contact",
         type: "contact",
@@ -45,6 +50,12 @@ const dockApps = [
         id: "finder",
         name: "Portfolio", // was "Finder"
         icon: "finder.png",
+        canOpen: true,
+    },
+    {
+        id: "experience",
+        name: "Experience", // Time Machine
+        icon: "experience.png",
         canOpen: true,
     },
     {
@@ -389,6 +400,137 @@ const gallery = [
     },
 ];
 
+const experiences = [
+    {
+        id: "searce-ai",
+        company: "Searce Inc",
+        companyGroup: "searce",
+        role: "AI Cloud Engineer",
+        subtitle: "Forward Deployed Engineer",
+        employmentType: "Full-Time",
+        period: "Jun 2026 – Present",
+        shortPeriod: "Jun '26 – Now",
+        duration: "Current",
+        current: true,
+        accent: "#0f766e",
+        progressionNote: "Promoted from Associate Cloud Engineer internship",
+        summary:
+            "Designing multi-region enterprise Google Cloud infrastructure and production Agentic AI workflows with human-in-the-loop governance.",
+        metrics: [
+            { value: "Global", label: "Enterprise GCP Deployments" },
+            { value: "ADK + GEP", label: "Agentic AI Workflows" },
+            { value: "HITL + IAM", label: "Governance & Guardrails" },
+        ],
+        highlights: [
+            "Design and manage cloud infrastructure across multiple global enterprise deployments on Google Cloud.",
+            "Build agentic AI workflows with Google ADK and Gemini Enterprise, with human-in-the-loop review before production release.",
+            "Harden and secure enterprise cloud environments, including IAM boundaries and governance controls.",
+        ],
+        skills: ["Google Cloud", "Google ADK", "Gemini Enterprise", "IAM", "Terraform", "Kubernetes", "Guardrails"],
+        links: [
+            { label: "ChipScout in Finder", target: "finder-chipscout" },
+            { label: "Searce Publications", target: "safari" },
+            { label: "Certifications", target: "certifications" },
+        ],
+    },
+    {
+        id: "searce-ace",
+        company: "Searce Inc",
+        companyGroup: "searce",
+        role: "Associate Cloud Engineer",
+        subtitle: "Cloud Modernization & Hardening",
+        employmentType: "Internship → Full-Time",
+        period: "Dec 2025 – May 2026",
+        shortPeriod: "Dec '25 – May '26",
+        duration: "6 mos",
+        current: false,
+        accent: "#4285f4",
+        progressionNote: "Converted to full-time AI Cloud Engineer",
+        summary:
+            "6-month enterprise Google Cloud internship focused on cloud modernization, infrastructure design, deployment, and security hardening.",
+        metrics: [
+            { value: "6 Months", label: "Enterprise GCP Track" },
+            { value: "Full-Time", label: "Pre-Placement Conversion" },
+            { value: "Security", label: "Hardening & Modernization" },
+        ],
+        highlights: [
+            "Completed a 6-month internship on enterprise Google Cloud projects, then converted to a full-time role.",
+            "Contributed to cloud modernization work covering infrastructure design, deployment, and security hardening.",
+        ],
+        skills: ["Google Cloud", "Cloud Architecture", "Docker", "Terraform", "Security Hardening"],
+        links: [
+            { label: "Certifications", target: "certifications" },
+            { label: "Open Resume.pdf", target: "resume" },
+        ],
+    },
+    {
+        id: "zero-to-cloud",
+        company: "Zero To Cloud",
+        companyGroup: "zero-to-cloud",
+        role: "Cloud Engineer Intern",
+        subtitle: "AWS Well-Architected & Web Delivery",
+        employmentType: "Internship",
+        period: "Aug 2025 – Dec 2025",
+        shortPeriod: "Aug – Dec '25",
+        duration: "5 mos",
+        current: false,
+        accent: "#ff9900",
+        summary:
+            "Delivered fault-tolerant, high-availability AWS infrastructure and responsive cloud computing course platforms.",
+        metrics: [
+            { value: "+40%", label: "System Uptime Improved" },
+            { value: "AWS WAF", label: "Well-Architected Design" },
+            { value: "SEO + Mobile", label: "Responsive Course Platforms" },
+        ],
+        highlights: [
+            "Designed and deployed responsive websites for cloud computing courses, with a focus on performance, SEO, and mobile compatibility.",
+            "Delivered highly available, fault-tolerant AWS deployments aligned with the AWS Well-Architected Framework, improving uptime by 40%.",
+        ],
+        skills: ["AWS", "Well-Architected", "High Availability", "SEO", "Responsive Web"],
+        links: [
+            { label: "Tech Stack", target: "terminal" },
+            { label: "Open Resume.pdf", target: "resume" },
+        ],
+    },
+    {
+        id: "f13-technologies",
+        company: "F13 Technologies",
+        companyGroup: "f13",
+        role: "AWS Cloud Engineer",
+        subtitle: "CI/CD Modernization & Intern Mentorship",
+        employmentType: "Internship",
+        period: "Jan 2025 – Aug 2025",
+        shortPeriod: "Jan – Aug '25",
+        duration: "8 mos",
+        current: false,
+        accent: "#f97316",
+        summary:
+            "Modernized AWS infrastructure and CI/CD pipelines for EmployeeOS and 2Doo while mentoring fellow intern engineering teams.",
+        metrics: [
+            { value: "-60%", label: "Deployment Time Cut" },
+            { value: "2 Apps", label: "EmployeeOS & 2Doo" },
+            { value: "Mentor", label: "Intern Sprint Evaluations" },
+        ],
+        highlights: [
+            "Reduced deployment times by over 60% by modernizing AWS infrastructure and streamlining CI/CD pipelines.",
+            "Led cloud infrastructure and application development for EmployeeOS and 2Doo, improving deployment scalability and performance.",
+            "Mentored and managed fellow intern teams, running project evaluations and sprint-aligned knowledge-sharing sessions.",
+        ],
+        skills: ["AWS", "CI/CD", "Cloud Infrastructure", "Scalability", "Mentorship"],
+        links: [
+            { label: "Tech Stack", target: "terminal" },
+            { label: "Open Resume.pdf", target: "resume" },
+        ],
+    },
+];
+
+const education = {
+    institution: "IIIT Vadodara",
+    degree: "BTech in Computer Science Engineering",
+    period: "Dec 2022 – May 2026",
+    accent: "#6366f1",
+};
+
 export {
     navLinks,
     navIcons,
@@ -398,6 +540,8 @@ export {
     techStack,
     architect,
     certifications,
+    experiences,
+    education,
     socials,
     photosLinks,
     gallery,
@@ -559,6 +703,7 @@ const INITIAL_Z_INDEX = 1000;
 
 const WINDOW_CONFIG = {
     finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+    experience: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
     certifications: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },

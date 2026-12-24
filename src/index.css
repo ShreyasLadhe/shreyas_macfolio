@@ -82,7 +82,7 @@ body {
         @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
 
         .dock-container {
-            @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+            @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 pb-2 flex items-end gap-1.5;
         }
 
         .tooltip {
@@ -95,6 +95,10 @@ body {
             img {
                 @apply object-cover object-center;
             }
+        }
+
+        .dock-dot {
+            @apply absolute -bottom-1 size-1.5 rounded-full bg-white/90 shadow-xs transition-all duration-200 pointer-events-none;
         }
     }
 
@@ -505,6 +509,337 @@ body {
         }
     }
 
+    #experience {
+        @apply w-4xl absolute top-16 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
+        #window-header {
+            @apply gap-3;
+
+            .scrubber {
+                @apply flex items-center gap-0.5;
+
+                .scrubber-btn {
+                    @apply p-1 rounded hover:bg-gray-200 text-gray-500 hover:text-gray-800 cursor-pointer transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:cursor-default;
+                }
+            }
+
+            .header-title {
+                @apply flex items-center justify-center gap-1.5 flex-1 min-w-0;
+
+                h2 {
+                    @apply font-bold text-sm text-gray-700;
+                }
+
+                .header-subtitle {
+                    @apply text-[11px] font-medium text-teal-700 bg-teal-50 border border-teal-200/80 px-2 py-0.5 rounded-full;
+                }
+            }
+
+            .view-switcher {
+                @apply flex items-center bg-gray-200/75 p-0.5 rounded-lg;
+
+                button {
+                    @apply flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-gray-500 cursor-pointer transition-all hover:text-gray-800;
+
+                    &[aria-selected="true"] {
+                        @apply bg-white text-gray-900 shadow-xs;
+                    }
+                }
+            }
+        }
+
+        .snapshots-layout {
+            @apply flex bg-white;
+        }
+
+        .sidebar {
+            @apply w-64 flex-none bg-gray-50 border-r border-gray-200 p-4 flex flex-col justify-between gap-4 select-none;
+
+            .sidebar-heading {
+                @apply flex items-center justify-between mb-2.5 px-1;
+
+                h3 {
+                    @apply text-xs font-medium text-gray-400;
+                }
+
+                span {
+                    @apply text-[11px] font-roboto text-gray-400;
+                }
+            }
+
+            .snapshot-list {
+                @apply space-y-1;
+
+                .progression-line {
+                    @apply absolute left-[17px] top-7 bottom-[-10px] w-px bg-gray-300 pointer-events-none z-0;
+                }
+
+                button {
+                    @apply relative z-10 flex w-full items-start gap-2.5 px-2.5 py-2 rounded-lg text-left cursor-pointer transition-colors hover:bg-gray-200/70;
+
+                    &[aria-pressed="true"] {
+                        @apply bg-teal-50 text-teal-950 ring-1 ring-teal-200/80;
+
+                        .snapshot-role {
+                            @apply text-teal-900;
+                        }
+
+                        .snapshot-meta {
+                            @apply text-teal-700/80;
+                        }
+                    }
+                }
+
+                .dot-wrap {
+                    @apply relative flex items-center justify-center mt-1.5 size-2.5 flex-none;
+
+                    .dot {
+                        @apply relative size-2 rounded-full;
+                    }
+
+                    .dot-ping {
+                        @apply absolute inline-flex size-full rounded-full bg-teal-500 opacity-50 animate-ping;
+                    }
+                }
+
+                .snapshot-text {
+                    @apply flex flex-col min-w-0 flex-1;
+                }
+
+                .snapshot-role {
+                    @apply text-[13px] font-semibold text-gray-800 leading-snug truncate;
+                }
+
+                .snapshot-meta {
+                    @apply text-[11px] text-gray-500 truncate mt-0.5;
+                }
+            }
+
+            .education-card {
+                @apply rounded-lg border border-gray-200/90 bg-white p-3 space-y-0.5;
+
+                .education-heading {
+                    @apply flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1;
+                }
+
+                .education-school {
+                    @apply text-xs font-semibold text-gray-800;
+                }
+
+                .education-degree {
+                    @apply text-[11px] text-gray-600 leading-snug;
+                }
+
+                .education-period {
+                    @apply text-[11px] font-roboto text-gray-400 pt-0.5;
+                }
+            }
+        }
+
+        .inspector {
+            @apply flex-1 min-w-0 p-5 space-y-4 max-h-[72vh] overflow-y-auto;
+            animation: safariFadeIn 0.22s ease-out;
+
+            .inspector-top {
+                @apply flex items-center justify-between gap-2;
+
+                .company-row {
+                    @apply flex items-center gap-2;
+                }
+
+                .company-name {
+                    @apply text-xs font-semibold uppercase tracking-wider text-gray-600;
+                }
+
+                .employment-badge {
+                    @apply text-[11px] font-medium text-gray-600 bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-full;
+                }
+
+                .snapshot-counter {
+                    @apply text-[11px] font-roboto text-gray-400;
+                }
+            }
+
+            .role-header {
+                @apply space-y-1.5;
+
+                h3 {
+                    @apply text-xl font-bold text-gray-900 tracking-tight;
+                }
+
+                .role-subtitle {
+                    @apply text-xs font-medium text-gray-500;
+                }
+
+                .role-meta-row {
+                    @apply flex flex-wrap items-center gap-2 pt-1;
+                }
+
+                .meta-pill {
+                    @apply inline-flex items-center gap-1 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-md px-2 py-0.5;
+                }
+
+                .progression-pill {
+                    @apply inline-flex items-center gap-1 text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200/80 rounded-md px-2 py-0.5;
+                }
+            }
+
+            .role-summary {
+                @apply text-sm text-gray-600 leading-relaxed;
+            }
+
+            .metrics-grid {
+                @apply grid grid-cols-3 gap-2.5;
+
+                .metric-card {
+                    @apply rounded-xl border border-gray-200 bg-gray-50/75 px-3 py-2.5;
+
+                    .metric-value {
+                        @apply text-sm font-bold tracking-tight;
+                    }
+
+                    .metric-label {
+                        @apply text-[11px] text-gray-500 mt-0.5 leading-snug;
+                    }
+                }
+            }
+
+            .detail-section {
+                @apply space-y-2;
+
+                h4 {
+                    @apply text-[11px] font-semibold uppercase tracking-wider text-gray-400;
+                }
+            }
+
+            .highlights-list {
+                @apply space-y-1.5;
+
+                li {
+                    @apply flex items-start gap-2.5 text-[13px] text-gray-700 leading-relaxed;
+
+                    .bullet-dot {
+                        @apply size-1.5 rounded-full mt-2 flex-none;
+                    }
+                }
+            }
+
+            .skills-list {
+                @apply flex flex-wrap gap-1.5;
+
+                li {
+                    @apply rounded-full bg-gray-100 border border-gray-200/80 px-2.5 py-0.5 text-xs font-medium text-gray-700;
+                }
+            }
+
+            .crosslinks {
+                @apply flex flex-wrap gap-2;
+
+                .crosslink-btn {
+                    @apply inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 cursor-pointer hover:border-teal-400 hover:text-teal-800 hover:bg-teal-50/50 transition-colors;
+                }
+            }
+        }
+
+        .timeline-view {
+            @apply p-6 max-h-[70vh] overflow-y-auto bg-white space-y-5;
+            animation: safariFadeIn 0.22s ease-out;
+
+            .timeline-banner {
+                @apply flex items-end justify-between gap-4 pb-3 border-b border-gray-200;
+
+                h3 {
+                    @apply text-base font-bold text-gray-900;
+                }
+
+                p {
+                    @apply text-xs text-gray-500 mt-0.5;
+                }
+
+                .timeline-hint {
+                    @apply text-[11px] text-gray-400;
+                }
+            }
+
+            .timeline-track {
+                @apply relative pl-6 space-y-3.5;
+
+                &::before {
+                    content: "";
+                    @apply absolute left-[7px] top-2 bottom-4 w-px bg-gray-200;
+                }
+            }
+
+            .timeline-entry {
+                @apply relative;
+
+                .timeline-node {
+                    @apply absolute -left-[22px] top-4 size-3 rounded-full ring-2 ring-white;
+                }
+            }
+
+            .timeline-card {
+                @apply w-full text-left rounded-xl border border-gray-200 bg-white p-4 space-y-2.5 cursor-pointer hover:border-teal-300 hover:bg-gray-50/70 transition-all;
+
+                .timeline-card-top {
+                    @apply flex items-start justify-between gap-3;
+
+                    h4 {
+                        @apply text-sm font-semibold text-gray-900;
+                    }
+
+                    .current-tag {
+                        @apply text-[10px] font-semibold uppercase tracking-wide text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full;
+                    }
+
+                    .timeline-company {
+                        @apply text-xs text-gray-500 mt-0.5;
+                    }
+
+                    .timeline-dates {
+                        @apply flex flex-col items-end gap-1 text-xs font-roboto text-gray-400 flex-none;
+
+                        .inspect-cta {
+                            @apply inline-flex items-center gap-0.5 font-georama text-[11px] font-medium text-teal-700 opacity-75 group-hover:opacity-100 transition-opacity;
+                        }
+                    }
+                }
+
+                .timeline-summary {
+                    @apply text-xs text-gray-600 leading-relaxed;
+                }
+
+                .timeline-chips {
+                    @apply flex flex-wrap gap-1.5;
+
+                    .timeline-metric-chip {
+                        @apply text-[11px] text-gray-600 bg-gray-100/90 border border-gray-200/70 rounded-md px-2 py-0.5;
+                    }
+                }
+            }
+
+            .timeline-education-card {
+                @apply rounded-xl border border-dashed border-gray-300 bg-gray-50/70 px-4 py-3 space-y-1;
+
+                h4 {
+                    @apply text-sm font-semibold text-gray-800;
+                }
+
+                .timeline-edu-badge {
+                    @apply text-[10px] font-medium text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2 py-0.5 rounded-full;
+                }
+
+                .timeline-edu-row {
+                    @apply flex items-center justify-between gap-2 text-xs text-gray-500 pl-6;
+
+                    span {
+                        @apply font-roboto text-[11px] text-gray-400;
+                    }
+                }
+            }
+        }
+    }
+
     #certifications {
         @apply w-3xl absolute top-24 left-3/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
@@ -662,7 +997,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #safari .blog .architect-diaries .series-showcase {
+    #safari .blog .architect-diaries .series-showcase,
+    #experience .inspector,
+    #experience .timeline-view {
+        animation: none;
+    }
+
+    #experience .sidebar .snapshot-list .dot-wrap .dot-ping {
         animation: none;
     }
 }

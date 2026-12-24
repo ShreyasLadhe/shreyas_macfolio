@@ -17,10 +17,10 @@ const Contact = () => {
                 <WindowControls target={"contact"}/>
                 <h2>Contact Me</h2>
             </div>
-            <div className="p-5 space-y-5">
-                <div className="flex items-center gap-4">
-                    <img src="/images/shreyas1.jpeg" alt="Shreyas Ladhe" className="w-20 rounded-full" />
-                    <div>
+            <div className="contact-body p-5 space-y-5">
+                <div className="contact-profile flex items-center gap-4">
+                    <img src="/images/shreyas1.jpeg" alt="Shreyas Ladhe" className="w-20 flex-none rounded-full" />
+                    <div className="min-w-0">
                         <h3>Shreyas Ladhe</h3>
                         <p className="text-sm">AI Cloud Engineer @ Searce · Mumbai, India</p>
                         <p className="text-xs text-gray-500">Google Cloud Professional Cloud Architect · AWS Solutions Architect Associate</p>
@@ -32,7 +32,7 @@ const Contact = () => {
                     <p>Got an agent idea? A cloud setup to harden? A pipeline that&apos;s too slow? I&apos;m in!!!</p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="contact-topics grid grid-cols-3 gap-3">
                     {TOPICS.map(({ title, detail }) => (
                         <div key={title} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
                             <h4 className="text-sm font-semibold">{title}</h4>

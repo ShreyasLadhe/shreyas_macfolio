@@ -16,12 +16,13 @@ const Publications = () => (
         <ol>
             {publications.posts.map(({ part, title, date, readTime, image, link }) => (
                 <li key={part}>
-                    <a href={link} target="_blank" rel="noopener noreferrer">
-                        <img src={image} alt="" loading="lazy" />
-                        <div>
-                            <p>Part {part} · {date} · {readTime}</p>
+                    <a href={link} target="_blank" rel="noopener noreferrer" className="group publication-card">
+                        <img src={image} alt="" loading="lazy" className="publication-thumb" />
+                        <div className="publication-body">
+                            <p className="publication-meta">Part {part} · {date} · {readTime}</p>
                             <h4>{title}</h4>
                         </div>
+                        <ArrowUpRight className="publication-arrow" />
                     </a>
                 </li>
             ))}
@@ -169,10 +170,10 @@ const Safari = () => {
 
     return (
         <>
-            <div id="window-header">
+            <div id="window-header" className="gap-3">
                 <WindowControls target="safari" />
-                <PanelLeft className="ml-10 icon" />
-                <div className="flex items-center gap-1 ml-5">
+                <PanelLeft className="ml-4 flex-none icon safari-secondary-chrome" />
+                <div className="flex flex-none items-center gap-1">
                     <ChevronLeft
                         className={`icon ${activeTab === "personal" ? "cursor-pointer" : ""}`}
                         onClick={() => cycleSubtab(-1)}
@@ -182,13 +183,13 @@ const Safari = () => {
                         onClick={() => cycleSubtab(1)}
                     />
                 </div>
-                <div className="flex-1 flex-center gap-3">
-                    <ShieldHalf className="icon" />
+                <div className="flex-1 min-w-0 flex-center gap-2.5">
+                    <ShieldHalf className="flex-none icon safari-secondary-chrome" />
                     <div className="search">
-                        <Search className="icon" />
-                        <input type="text" aria-label="Address" value={url} readOnly className="flex-1" />
+                        <Search className="flex-none icon" />
+                        <input type="text" aria-label="Address" value={url} readOnly className="flex-1 min-w-0" />
                     </div>
-                    <div className="flex items-center gap-5">
+                    <div className="flex flex-none items-center gap-2.5 safari-secondary-chrome">
                         <Share className="icon"/>
                         <Plus className="icon"/>
                         <Copy className="icon"/>

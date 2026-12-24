@@ -60,10 +60,10 @@ const Welcome = () => {
     return (
         <section id="welcome">
             <p ref={subtitleRef}>
-                {renderText("Hey, I am Shreyas! Welcome to my", "text-3xl font-georama", 100)}
+                {renderText("Hey, I am Shreyas! Welcome to my", "text-[clamp(1.25rem,2.3vw,2.75rem)] font-georama", 100)}
             </p>
-            <h1 ref={titleRef} className="mt-7">
-                {renderText("Portfolio", "text-9xl italic font-georama")}
+            <h1 ref={titleRef} className="mt-[clamp(1rem,2vh,2rem)]">
+                {renderText("Portfolio", "text-[clamp(4rem,9vw,10.5rem)] leading-none italic font-georama")}
             </h1>
 
             <div className="small-screen">

@@ -701,17 +701,43 @@ export const locations = {
 
 const INITIAL_Z_INDEX = 1000;
 
-const WINDOW_CONFIG = {
-    finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    experience: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    certifications: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    safari: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    photos: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+const createWindowState = () => ({
+    isOpen: false,
+    isMinimized: false,
+    minimizeState: "idle", // "idle" | "minimizing" | "minimized" | "restoring"
+    minimizedAt: null,
+    thumbnailUrl: null,
+    layoutMode: "normal", // "normal" | "tiled" | "fill" | "fullscreen"
+    snapZone: null,
+    restoreBounds: null,
+    zIndex: INITIAL_Z_INDEX,
+    data: null,
+});
+
+const WINDOW_META = {
+    finder: { title: "Portfolio", icon: "/images/finder.png", minWidth: 360, minHeight: 300 },
+    experience: { title: "Experience", icon: "/images/experience.png", minWidth: 400, minHeight: 340 },
+    contact: { title: "Contact", icon: "/images/contact.png", minWidth: 340, minHeight: 340 },
+    resume: { title: "Resume.pdf", icon: "/images/pdf.png", minWidth: 340, minHeight: 360 },
+    certifications: { title: "Certifications", icon: null, badge: "award", minWidth: 360, minHeight: 320 },
+    safari: { title: "Articles", icon: "/images/safari.png", minWidth: 360, minHeight: 320 },
+    photos: { title: "Gallery", icon: "/images/photos.png", minWidth: 340, minHeight: 320 },
+    terminal: { title: "Skills", icon: "/images/terminal.png", minWidth: 340, minHeight: 300 },
+    txtfile: { title: "Text File", icon: "/images/txt.png", minWidth: 300, minHeight: 240 },
+    imgfile: { title: "Image", icon: "/images/image.png", minWidth: 300, minHeight: 240 },
 };
 
-export { INITIAL_Z_INDEX, WINDOW_CONFIG };
+const WINDOW_CONFIG = {
+    finder: createWindowState(),
+    experience: createWindowState(),
+    contact: createWindowState(),
+    resume: createWindowState(),
+    certifications: createWindowState(),
+    safari: createWindowState(),
+    photos: createWindowState(),
+    terminal: createWindowState(),
+    txtfile: createWindowState(),
+    imgfile: createWindowState(),
+};
+
+export { INITIAL_Z_INDEX, WINDOW_CONFIG, WINDOW_META };
